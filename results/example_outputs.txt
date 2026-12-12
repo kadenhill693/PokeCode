@@ -1,0 +1,35 @@
+All five example programs, run in MARS LE with Pokecode selected
+======================================================================
+
+--- hello.asm (input: none) ---
+PIKACHU!
+
+--- sum.asm (input: none) ---
+55
+
+--- larger.asm (input: 7 12) ---
+12
+
+--- battle.asm (input: 35 12 39 10) ---
+27
+25
+15
+15
+3
+5
+-9
+PIKACHU WINS
+4
+
+--- fib.asm (input: 10) ---
+34
+21
+13
+8
+5
+3
+2
+1
+1
+0
+

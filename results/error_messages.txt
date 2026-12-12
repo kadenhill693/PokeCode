@@ -1,0 +1,114 @@
+Real MARS LE error messages for invalid Pokecode programs
+======================================================================
+
+### E1 unknown instruction
+Program:
+    zap $t0
+    rest
+MARS says:
+    Error in program.asm line 1 column 1: "zap" is not a recognized operator
+    Processing terminated due to errors.
+
+### E2 too few operands
+Program:
+    evolve $t0, $t1
+    rest
+MARS says:
+    Error in program.asm line 1 column 1: "evolve": Too few or incorrectly formatted operands. Expected: evolve $t1,$t2,$t3
+    Processing terminated due to errors.
+
+### E3 too many operands
+Program:
+    switch $t0, $t1, $t2
+    rest
+MARS says:
+    Error in program.asm line 1 column 1: "switch": Too many or incorrectly formatted operands. Expected: switch $t1,$t2
+    Processing terminated due to errors.
+
+### E4 number where a register is needed
+Program:
+    catch 5, 6
+    rest
+MARS says:
+    Error in program.asm line 1 column 7: "5": operand is of incorrect type
+    Processing terminated due to errors.
+
+### E5 register that does not exist
+Program:
+    catch $q9, 1
+    rest
+MARS says:
+    Error in program.asm line 1 column 7: "$q9": operand is of incorrect type
+    Processing terminated due to errors.
+
+### E6 number too big for 16 bits
+Program:
+    catch $t0, 40000
+    rest
+MARS says:
+    Error in program.asm line 1 column 12: "40000": operand is out of range
+    Processing terminated due to errors.
+
+### E7 jump to undefined label
+Program:
+    run nowhere
+    rest
+MARS says:
+    Error in program.asm line 1 column 5: Symbol "nowhere" not found in symbol table.
+    Processing terminated due to errors.
+
+### E8 duplicate label
+Program:
+    a: rest
+    a: rest
+MARS says:
+    Error in program.asm line 2 column 1: label "a" already defined
+    Processing terminated due to errors.
+
+### E9 MIPS instruction not in Pokecode
+Program:
+    addi $t0, $t0, 1
+    rest
+MARS says:
+    Error in program.asm line 1 column 1: "addi" is not a recognized operator
+    Processing terminated due to errors.
+
+### E10 withdraw/deposit need offset(register)
+Program:
+    withdraw $t0, 4
+    rest
+MARS says:
+    Error in program.asm line 1 column 1: "withdraw": Too few or incorrectly formatted operands. Expected: withdraw $t1,-100($t2)
+    Processing terminated due to errors.
+
+### R1 unaligned word address
+Program:
+    catch $t0, 1
+    withdraw $t1, 0($t0)
+    rest
+MARS says:
+    Error in program.asm line 2: Runtime exception at 0x00400004: fetch address not aligned on word boundary 0x00000001
+    Processing terminated due to errors.
+
+### R2 address outside memory
+Program:
+    withdraw $t1, 0($zero)
+    rest
+MARS says:
+    Error in program.asm line 1: Runtime exception at 0x00400000: address out of range 0x00000000
+    Processing terminated due to errors.
+
+### R3 listen given text
+Program:
+    listen $t0
+    rest
+Input typed: abc
+MARS says:
+    Error in program.asm line 1: Runtime exception at 0x00400000: invalid integer input (listen)
+    Processing terminated due to errors.
+
+### R4 infinite loop (command line with a 1000-step limit; in the GUI press the Stop button)
+Program:
+    loop: run loop
+MARS says:
+    Program terminated when maximum step limit 1000 reached.

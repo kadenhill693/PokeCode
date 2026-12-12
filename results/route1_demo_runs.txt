@@ -1,0 +1,120 @@
+Route 1 demonstration runs: input, expected result, actual result
+========================================================================
+'Expected' was worked out by hand BEFORE running. 'Actual' is what MARS LE printed.
+
+### EXAMPLE 1 - battle.asm
+Normal case: Pikachu HP 35, attack 12; Charmander HP 39, attack 10
+Input (one per line):  35 12 39 10
+How the expected result is worked out: Round 1: 39-12=27, 35-10=25. Round 2: 27-12=15, 25-10=15. Round 3: 15-12=3, 15-10=5. Round 4: 3-12=-9 (fainted), so Pikachu wins after 4 rounds.
+Expected:
+    27
+    25
+    15
+    15
+    3
+    5
+    -9
+    PIKACHU WINS
+    4
+Actual (MARS LE):
+    27
+    25
+    15
+    15
+    3
+    5
+    -9
+    PIKACHU WINS
+    4
+Result: MATCH
+
+### EXAMPLE 1 - battle.asm
+Edge case: HP lands on EXACTLY 0 (20, 10, 10, 5)
+Input (one per line):  20 10 10 5
+How the expected result is worked out: 10-10=0 in round 1 -> exactly zero counts as fainted.
+Expected:
+    0
+    PIKACHU WINS
+    1
+Actual (MARS LE):
+    0
+    PIKACHU WINS
+    1
+Result: MATCH
+
+### EXAMPLE 1 - battle.asm
+Other winner: Pikachu HP 10, attack 1; Charmander HP 100, attack 10
+Input (one per line):  10 1 100 10
+How the expected result is worked out: Charmander goes to 99; Pikachu 10-10=0 faints in round 1.
+Expected:
+    99
+    0
+    CHARMANDER WINS
+    1
+Actual (MARS LE):
+    99
+    0
+    CHARMANDER WINS
+    1
+Result: MATCH
+
+### EXAMPLE 2 - fib.asm
+Normal case: n = 10
+Input (one per line):  10
+How the expected result is worked out: Chain 0,1,1,2,3,5,8,13,21,34 printed backwards from the PC Box.
+Expected:
+    34
+    21
+    13
+    8
+    5
+    3
+    2
+    1
+    1
+    0
+Actual (MARS LE):
+    34
+    21
+    13
+    8
+    5
+    3
+    2
+    1
+    1
+    0
+Result: MATCH
+
+### EXAMPLE 2 - fib.asm
+Edge case: n = 0 (nothing to make)
+Input (one per line):  0
+How the expected result is worked out: Program should print nothing and stop.
+Expected:
+    (nothing)
+Actual (MARS LE):
+    (nothing)
+Result: MATCH
+
+### EXAMPLE 2 - fib.asm
+Edge case: negative n = -3
+Input (one per line):  -3
+How the expected result is worked out: Program should print nothing and stop (guard with weak).
+Expected:
+    (nothing)
+Actual (MARS LE):
+    (nothing)
+Result: MATCH
+
+### EXAMPLE 2 - fib.asm
+Edge case: n = 48 (first value overflows 32 bits)
+Input (one per line):  48
+How the expected result is worked out: F(47)=2971215073 wraps to 2971215073-4294967296=-1323752223. (First two lines shown.)
+Expected:
+    -1323752223
+    1836311903
+Actual (MARS LE):
+    -1323752223
+    1836311903
+Result: MATCH
+
